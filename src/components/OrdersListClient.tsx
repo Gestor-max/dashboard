@@ -22,10 +22,10 @@ export interface CustomerOrderRow {
 }
 
 const ORDER_STATUS_META: Record<number, { label: string; color: string; bg: string }> = {
-  0: { label: 'Pendiente', color: '#b45309', bg: '#fef3c7' },
-  1: { label: 'Activa', color: '#1d4ed8', bg: '#dbeafe' },
-  2: { label: 'Finalizada', color: '#047857', bg: '#d1fae5' },
-  3: { label: 'Cancelada', color: '#b91c1c', bg: '#fee2e2' },
+  0: { label: 'Pending', color: '#b45309', bg: '#fef3c7' },
+  1: { label: 'Active', color: '#1d4ed8', bg: '#dbeafe' },
+  2: { label: 'Completed', color: '#047857', bg: '#d1fae5' },
+  3: { label: 'Cancelled', color: '#b91c1c', bg: '#fee2e2' },
 };
 
 export default function OrdersListClient({
@@ -55,12 +55,12 @@ export default function OrdersListClient({
         <div>
           <div className="sidebar-brand">
             <div className="sidebar-brand-title">{customerName}</div>
-            <div className="sidebar-brand-sub">Portal de Órdenes</div>
+            <div className="sidebar-brand-sub">Orders Portal</div>
           </div>
 
           <nav className="sidebar-nav">
             <Link href="/" className="sidebar-btn active" style={{ textDecoration: 'none' }}>
-              <ShoppingBag size={17} /> Mis Órdenes ({orders.length})
+              <ShoppingBag size={17} /> My Orders ({orders.length})
             </Link>
           </nav>
         </div>
@@ -73,7 +73,7 @@ export default function OrdersListClient({
             disabled={loggingOut}
             style={{ color: '#cbd5e1' }}
           >
-            <LogOut size={17} /> {loggingOut ? 'Saliendo...' : 'Cerrar sesión'}
+            <LogOut size={17} /> {loggingOut ? 'Signing out...' : 'Sign out'}
           </button>
         </div>
       </aside>
@@ -81,31 +81,31 @@ export default function OrdersListClient({
       <main className="main-area">
         <div className="page-header">
           <div>
-            <h1 className="page-title">Mis Órdenes</h1>
+            <h1 className="page-title">My Orders</h1>
             <p className="page-subtitle">
-              Cliente: <strong>{customerName}</strong> · {orders.length} orden(es) registradas
+              Client: <strong>{customerName}</strong> · {orders.length} order(s) registered
             </p>
           </div>
         </div>
 
         {orders.length === 0 ? (
           <div className="card" style={{ textAlign: 'center', padding: '2.5rem', color: '#64748b' }}>
-            No tienes órdenes registradas todavía.
+            No orders registered yet.
           </div>
         ) : (
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Orden</th>
-                  <th>No. Orden</th>
-                  <th>No. Factura</th>
+                  <th>Order</th>
+                  <th>Order No.</th>
+                  <th>Invoice No.</th>
                   <th>Status</th>
                   <th>Total</th>
-                  <th>Pendientes</th>
-                  <th>Asignadas</th>
-                  <th>Publicadas</th>
-                  <th>Canceladas</th>
+                  <th>Pending</th>
+                  <th>Assigned</th>
+                  <th>Published</th>
+                  <th>Cancelled</th>
                   <th></th>
                 </tr>
               </thead>
@@ -134,7 +134,7 @@ export default function OrdersListClient({
                             className="btn-primary"
                             style={{ padding: '0.42rem 0.75rem', fontSize: '0.82rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
                           >
-                            Ver detalle <ArrowRight size={14} />
+                            View details <ArrowRight size={14} />
                           </button>
                         </Link>
                       </td>

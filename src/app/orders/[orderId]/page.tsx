@@ -146,7 +146,7 @@ export default async function OrderDetailPage({
     orderId: order.id,
     noOrder: order.no_order || '',
     noInvoice: order.no_invoice || '',
-    customerName: order.customer?.name || 'Cliente',
+    customerName: order.customer?.name || 'Client',
     orderStatus: order.status,
     totalReviewsTarget: order.total_reviews,
     createdAt: order.created_at.toISOString(),

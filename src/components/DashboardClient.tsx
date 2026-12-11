@@ -61,17 +61,17 @@ export interface OrderDashboardData {
 }
 
 const ORDER_STATUS_META: Record<number, { label: string; color: string; bg: string }> = {
-  0: { label: 'Pendiente', color: '#b45309', bg: '#fef3c7' },
-  1: { label: 'Activa', color: '#1d4ed8', bg: '#dbeafe' },
-  2: { label: 'Finalizada', color: '#047857', bg: '#d1fae5' },
-  3: { label: 'Cancelada', color: '#b91c1c', bg: '#fee2e2' },
+  0: { label: 'Pending', color: '#b45309', bg: '#fef3c7' },
+  1: { label: 'Active', color: '#1d4ed8', bg: '#dbeafe' },
+  2: { label: 'Completed', color: '#047857', bg: '#d1fae5' },
+  3: { label: 'Cancelled', color: '#b91c1c', bg: '#fee2e2' },
 };
 
 const ITEM_STATUS_META: Record<number, { label: string; color: string; bg: string }> = {
-  0: { label: 'Pendiente', color: '#b45309', bg: '#fef3c7' },
-  1: { label: 'Asignada', color: '#1d4ed8', bg: '#dbeafe' },
-  2: { label: 'Publicada', color: '#047857', bg: '#d1fae5' },
-  3: { label: 'Cancelada', color: '#b91c1c', bg: '#fee2e2' },
+  0: { label: 'Pending', color: '#b45309', bg: '#fef3c7' },
+  1: { label: 'Assigned', color: '#1d4ed8', bg: '#dbeafe' },
+  2: { label: 'Published', color: '#047857', bg: '#d1fae5' },
+  3: { label: 'Cancelled', color: '#b91c1c', bg: '#fee2e2' },
 };
 
 export default function DashboardClient({ data }: { data: OrderDashboardData }) {
@@ -121,34 +121,34 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
       <aside className="sidebar">
         <div>
           <div className="sidebar-brand">
-            <div className="sidebar-brand-title">Orden #{data.orderId}</div>
+            <div className="sidebar-brand-title">Order #{data.orderId}</div>
             <div className="sidebar-brand-sub">{data.customerName}</div>
           </div>
 
           <nav className="sidebar-nav">
             <Link href="/" className="sidebar-btn" style={{ textDecoration: 'none' }}>
-              <ArrowLeft size={17} /> Mis Órdenes
+              <ArrowLeft size={17} /> My Orders
             </Link>
             <button
               type="button"
               className={`sidebar-btn ${activeTab === 'overview' ? 'active' : ''}`}
               onClick={() => setActiveTab('overview')}
             >
-              <LayoutDashboard size={17} /> Resumen
+              <LayoutDashboard size={17} /> Overview
             </button>
             <button
               type="button"
               className={`sidebar-btn ${activeTab === 'listings' ? 'active' : ''}`}
               onClick={() => setActiveTab('listings')}
             >
-              <Building2 size={17} /> Fichas ({data.listings.length})
+              <Building2 size={17} /> Listings ({data.listings.length})
             </button>
             <button
               type="button"
               className={`sidebar-btn ${activeTab === 'reviews' ? 'active' : ''}`}
               onClick={() => setActiveTab('reviews')}
             >
-              <MessageSquareText size={17} /> Reseñas ({data.counts.total})
+              <MessageSquareText size={17} /> Reviews ({data.counts.total})
             </button>
           </nav>
         </div>
@@ -161,7 +161,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
             disabled={loggingOut}
             style={{ color: '#cbd5e1' }}
           >
-            <LogOut size={17} /> {loggingOut ? 'Saliendo...' : 'Cerrar sesión'}
+            <LogOut size={17} /> {loggingOut ? 'Signing out...' : 'Sign out'}
           </button>
         </div>
       </aside>
@@ -170,7 +170,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
         <div className="page-header">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <h1 className="page-title">Orden #{data.orderId}</h1>
+              <h1 className="page-title">Order #{data.orderId}</h1>
               <span
                 className="badge"
                 style={{ background: orderStatusMeta.bg, color: orderStatusMeta.color }}
@@ -179,10 +179,10 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
               </span>
             </div>
             <p className="page-subtitle">
-              Cliente: <strong>{data.customerName}</strong>
-              {data.noOrder ? <> · No. Orden: <strong>{data.noOrder}</strong></> : null}
-              {data.noInvoice ? <> · No. Factura: <strong>{data.noInvoice}</strong></> : null}
-              {' · '}Meta de orden: <strong>{data.totalReviewsTarget}</strong> reseñas · Avance publicado:{' '}
+              Client: <strong>{data.customerName}</strong>
+              {data.noOrder ? <> · Order No.: <strong>{data.noOrder}</strong></> : null}
+              {data.noInvoice ? <> · Invoice No.: <strong>{data.noInvoice}</strong></> : null}
+              {' · '}Order goal: <strong>{data.totalReviewsTarget}</strong> reviews · Published progress:{' '}
               <strong>{progressPct}%</strong>
             </p>
           </div>
@@ -191,23 +191,23 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
         {/* Resumen general por status */}
         <div className="stats-grid">
           <div className="card">
-            <div className="stat-label">Total Cargadas</div>
+            <div className="stat-label">Total Loaded</div>
             <div className="stat-value" style={{ color: '#0f172a' }}>{data.counts.total}</div>
           </div>
           <div className="card">
-            <div className="stat-label">Pendientes</div>
+            <div className="stat-label">Pending</div>
             <div className="stat-value" style={{ color: '#b45309' }}>{data.counts.pending}</div>
           </div>
           <div className="card">
-            <div className="stat-label">Asignadas</div>
+            <div className="stat-label">Assigned</div>
             <div className="stat-value" style={{ color: '#1d4ed8' }}>{data.counts.assigned}</div>
           </div>
           <div className="card">
-            <div className="stat-label">Publicadas</div>
+            <div className="stat-label">Published</div>
             <div className="stat-value" style={{ color: '#047857' }}>{data.counts.published}</div>
           </div>
           <div className="card">
-            <div className="stat-label">Canceladas</div>
+            <div className="stat-label">Cancelled</div>
             <div className="stat-value" style={{ color: '#b91c1c' }}>{data.counts.cancelled}</div>
           </div>
         </div>
@@ -215,9 +215,9 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
         {/* Barra de progreso */}
         <div className="card" style={{ marginBottom: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', marginBottom: '0.45rem' }}>
-            <span style={{ fontWeight: 600 }}>Progreso de publicación</span>
+            <span style={{ fontWeight: 600 }}>Publishing progress</span>
             <span style={{ color: '#64748b' }}>
-              {data.counts.published} de {data.counts.total} publicadas ({progressPct}%)
+              {data.counts.published} of {data.counts.total} published ({progressPct}%)
             </span>
           </div>
           <div style={{ width: '100%', height: '8px', background: '#e2e8f0', borderRadius: '9999px', overflow: 'hidden' }}>
@@ -237,27 +237,27 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
           <section style={{ marginBottom: '1.75rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
               <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700 }}>
-                Fichas ({data.listings.length})
+                Listings ({data.listings.length})
               </h2>
             </div>
 
             {data.listings.length === 0 ? (
               <div className="card" style={{ color: '#64748b', textAlign: 'center', padding: '2rem' }}>
-                No hay fichas registradas para esta orden.
+                No listings registered for this order.
               </div>
             ) : (
               <div className="table-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Negocio</th>
-                      <th>Ubicación</th>
-                      <th>Frecuencia</th>
+                      <th>Business</th>
+                      <th>Location</th>
+                      <th>Frequency</th>
                       <th>Total</th>
-                      <th>Pendientes</th>
-                      <th>Asignadas</th>
-                      <th>Publicadas</th>
-                      <th>Canceladas</th>
+                      <th>Pending</th>
+                      <th>Assigned</th>
+                      <th>Published</th>
+                      <th>Cancelled</th>
                       <th>URL</th>
                       <th></th>
                     </tr>
@@ -277,7 +277,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                             '—'
                           )}
                         </td>
-                        <td>{l.frequency} / sem</td>
+                        <td>{l.frequency} / wk</td>
                         <td><strong>{l.totalItems}</strong></td>
                         <td style={{ color: '#b45309', fontWeight: 600 }}>{l.pending}</td>
                         <td style={{ color: '#1d4ed8', fontWeight: 600 }}>{l.assigned}</td>
@@ -303,7 +303,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                             className="btn-outline"
                             onClick={() => openListingReviews(l.id)}
                           >
-                            Ver reseñas
+                            View reviews
                           </button>
                         </td>
                       </tr>
@@ -329,7 +329,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
               }}
             >
               <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700 }}>
-                Reseñas ({filteredItems.length})
+                Reviews ({filteredItems.length})
               </h2>
               <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
                 <select
@@ -337,7 +337,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                   value={filterListingId}
                   onChange={(e) => setFilterListingId(e.target.value)}
                 >
-                  <option value="all">Todas las fichas</option>
+                  <option value="all">All listings</option>
                   {data.listings.map((l) => (
                     <option key={l.id} value={String(l.id)}>
                       {l.businessName}
@@ -349,18 +349,18 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value)}
                 >
-                  <option value="all">Todos los status</option>
-                  <option value="0">Pendiente</option>
-                  <option value="1">Asignada</option>
-                  <option value="2">Publicada</option>
-                  <option value="3">Cancelada</option>
+                  <option value="all">All statuses</option>
+                  <option value="0">Pending</option>
+                  <option value="1">Assigned</option>
+                  <option value="2">Published</option>
+                  <option value="3">Cancelled</option>
                 </select>
               </div>
             </div>
 
             {filteredItems.length === 0 ? (
               <div className="card" style={{ color: '#64748b', textAlign: 'center', padding: '2rem' }}>
-                No hay reseñas que coincidan con el filtro seleccionado.
+                No reviews match the selected filters.
               </div>
             ) : (
               <div className="table-wrap">
@@ -368,12 +368,12 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                   <thead>
                     <tr>
                       <th>#</th>
-                      <th>Ficha</th>
-                      <th>Reseña</th>
+                      <th>Listing</th>
+                      <th>Review</th>
                       <th>Status</th>
-                      <th>Fecha Publicación</th>
-                      <th>Imagen</th>
-                      <th>URL Reseña</th>
+                      <th>Publish Date</th>
+                      <th>Image</th>
+                      <th>Review URL</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -431,7 +431,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                                 rel="noreferrer"
                                 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem', fontWeight: 500 }}
                               >
-                                Ver URL <ExternalLink size={12} />
+                                View URL <ExternalLink size={12} />
                               </a>
                             ) : (
                               '—'
@@ -465,7 +465,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
         >
           <img
             src={previewImage}
-            alt="Vista previa"
+            alt="Preview"
             onClick={(e) => e.stopPropagation()}
             style={{
               maxWidth: '90vw',

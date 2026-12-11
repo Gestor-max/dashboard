@@ -24,13 +24,13 @@ export default function LoginPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data?.error || 'Credenciales incorrectas.');
+        setError(data?.error || 'Invalid credentials.');
         return;
       }
       router.push('/');
       router.refresh();
     } catch {
-      setError('No se pudo conectar con el servidor.');
+      setError('Unable to connect to the server.');
     } finally {
       setLoading(false);
     }
@@ -71,10 +71,10 @@ export default function LoginPage() {
           >
             <Lock size={18} />
           </div>
-          <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>Portal de Cliente</h1>
+          <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>Client Portal</h1>
         </div>
         <p style={{ margin: '0 0 1.5rem', fontSize: '0.88rem', color: '#64748b' }}>
-          Ingresa el usuario y contraseña de tu cuenta para ver tus órdenes.
+          Enter your account username and password to view your orders.
         </p>
 
         {error && (
@@ -101,7 +101,7 @@ export default function LoginPage() {
               className="text-input"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Usuario"
+              placeholder="Username"
               required
               autoFocus
             />
@@ -115,7 +115,7 @@ export default function LoginPage() {
                 className="text-input"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Contraseña"
+                placeholder="Password"
                 required
                 style={{ width: '100%', paddingRight: '2.4rem' }}
               />
@@ -139,7 +139,7 @@ export default function LoginPage() {
           </div>
 
           <button type="submit" className="btn-primary" disabled={loading} style={{ marginTop: '0.25rem' }}>
-            {loading ? 'Ingresando...' : 'Ver Mis Órdenes'}
+            {loading ? 'Signing in...' : 'View My Orders'}
           </button>
         </form>
       </div>

@@ -10,7 +10,7 @@ export async function POST(req: Request) {
 
     if (!username || !password) {
       return NextResponse.json(
-        { error: 'Ingresa username y password.' },
+        { error: 'Please enter username and password.' },
         { status: 400 },
       );
     }
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
 
     if (!customer) {
       return NextResponse.json(
-        { error: 'Credenciales inválidas.' },
+        { error: 'Invalid credentials.' },
         { status: 401 },
       );
     }
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error('Login error:', err);
     return NextResponse.json(
-      { error: 'Error al iniciar sesión.' },
+      { error: 'Error signing in.' },
       { status: 500 },
     );
   }
