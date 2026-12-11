@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Customer {
+  id       Int            @id @default(autoincrement())
+  name     String
+  email    String?        @default("")
+  orders   Order[]
+  listings OrderListing[]
+
+  @@map("customer")
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  customer_id   Int
+  customer      Customer    @relation(fields: [customer_id], references: [id])
+  total_reviews Int         @default(0)
+  status        Int         @default(0)
+  username      String?     @default("")
+  password      String?     @default("")
+  notes         String?     @default("")
+  created_at    DateTime    @default(now())
+  items         OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderListing {
+  id            Int         @id @default(autoincrement())
+  customer_id   Int?
+  customer      Customer?   @relation(fields: [customer_id], references: [id], onDelete: Cascade)
+  business_name String      @default("")
+  gmaps_url     String      @default("")
+  location_id   Int?
+  location      Location?   @relation(fields: [location_id], references: [id], onDelete: SetNull)
+  total_reviews Int         @default(0)
+  frequency     Int         @default(1)
+  start_date    String?     @default("")
+  end_date      String?     @default("")
+  items         OrderItem[]
+
+  @@map("order_listings")
+}
+
+model OrderItem {
+  id          Int           @id @default(autoincrement())
+  order_id    Int
+  order       Order         @relation(fields: [order_id], references: [id], onDelete: Cascade)
+  listing_id  Int?
+  listing     OrderListing? @relation(fields: [listing_id], references: [id], onDelete: Cascade)
+  review      String        @default("")
+  client      String?       @default("")
+  gmaps_url   String        @default("")
+  review_url  String?       @default("")
+  location_id Int?
+  location    Location?     @relation(fields: [location_id], references: [id], onDelete: SetNull)
+  status      Int           @default(0)
+  applied_at  String?       @default("")
+  notes       String?       @default("")
+  created_at  DateTime      @default(now())
+
+  @@map("order_items")
+}
+
+model Location {
+  id             Int            @id @default(autoincrement())
+  state          String
+  location       String
+  order_listings OrderListing[]
+  order_items    OrderItem[]
+
+  @@map("location")
+}
