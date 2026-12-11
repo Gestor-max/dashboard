@@ -12,6 +12,8 @@ model Customer {
   id       Int            @id @default(autoincrement())
   name     String
   email    String?        @default("")
+  username String?        @default("")
+  password String?        @default("")
   orders   Order[]
   listings OrderListing[]
 
@@ -24,6 +26,8 @@ model Order {
   customer      Customer    @relation(fields: [customer_id], references: [id])
   total_reviews Int         @default(0)
   status        Int         @default(0)
+  no_order      String?     @default("")
+  no_invoice    String?     @default("")
   username      String?     @default("")
   password      String?     @default("")
   notes         String?     @default("")
@@ -60,6 +64,7 @@ model OrderItem {
   client      String?       @default("")
   gmaps_url   String        @default("")
   review_url  String?       @default("")
+  image       String?       @default("")
   location_id Int?
   location    Location?     @relation(fields: [location_id], references: [id], onDelete: SetNull)
   status      Int           @default(0)

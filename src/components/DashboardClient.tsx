@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -10,6 +11,7 @@ import {
   ExternalLink,
   MapPin,
   Calendar,
+  ArrowLeft,
 } from 'lucide-react';
 
 export interface DashboardReviewItem {
@@ -18,6 +20,7 @@ export interface DashboardReviewItem {
   businessName: string;
   review: string;
   reviewUrl: string;
+  image: string;
   status: number;
   appliedAt: string;
 }
@@ -40,6 +43,8 @@ export interface DashboardListingSummary {
 
 export interface OrderDashboardData {
   orderId: number;
+  noOrder: string;
+  noInvoice: string;
   customerName: string;
   orderStatus: number;
   totalReviewsTarget: number;
@@ -75,6 +80,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
   const [filterListingId, setFilterListingId] = useState<string>('all');
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [loggingOut, setLoggingOut] = useState(false);
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
 
   const orderStatusMeta = ORDER_STATUS_META[data.orderStatus] || ORDER_STATUS_META[0];
 
@@ -120,6 +126,9 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
           </div>
 
           <nav className="sidebar-nav">
+            <Link href="/" className="sidebar-btn" style={{ textDecoration: 'none' }}>
+              <ArrowLeft size={17} /> Mis Órdenes
+            </Link>
             <button
               type="button"
               className={`sidebar-btn ${activeTab === 'overview' ? 'active' : ''}`}
@@ -170,8 +179,10 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
               </span>
             </div>
             <p className="page-subtitle">
-              Cliente: <strong>{data.customerName}</strong> · Meta de orden:{' '}
-              <strong>{data.totalReviewsTarget}</strong> reseñas · Avance publicado:{' '}
+              Cliente: <strong>{data.customerName}</strong>
+              {data.noOrder ? <> · No. Orden: <strong>{data.noOrder}</strong></> : null}
+              {data.noInvoice ? <> · No. Factura: <strong>{data.noInvoice}</strong></> : null}
+              {' · '}Meta de orden: <strong>{data.totalReviewsTarget}</strong> reseñas · Avance publicado:{' '}
               <strong>{progressPct}%</strong>
             </p>
           </div>
@@ -361,6 +372,7 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                       <th>Reseña</th>
                       <th>Status</th>
                       <th>Fecha Publicación</th>
+                      <th>Imagen</th>
                       <th>URL Reseña</th>
                     </tr>
                   </thead>
@@ -391,6 +403,26 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                               '—'
                             )}
                           </td>
+                          <td>
+                            {item.image ? (
+                              <img
+                                src={item.image}
+                                alt={`Reseña #${item.id}`}
+                                onClick={() => setPreviewImage(item.image)}
+                                style={{
+                                  width: '48px',
+                                  height: '48px',
+                                  objectFit: 'cover',
+                                  borderRadius: '0.35rem',
+                                  border: '1px solid #cbd5e1',
+                                  cursor: 'pointer',
+                                  display: 'block',
+                                }}
+                              />
+                            ) : (
+                              <span style={{ color: '#94a3b8' }}>—</span>
+                            )}
+                          </td>
                           <td style={{ whiteSpace: 'nowrap' }}>
                             {item.reviewUrl ? (
                               <a
@@ -415,6 +447,37 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
           </section>
         )}
       </main>
+
+      {previewImage && (
+        <div
+          onClick={() => setPreviewImage(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.78)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.5rem',
+            zIndex: 1000,
+            cursor: 'pointer',
+          }}
+        >
+          <img
+            src={previewImage}
+            alt="Vista previa"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '90vw',
+              maxHeight: '88vh',
+              borderRadius: '0.5rem',
+              background: '#ffffff',
+              boxShadow: '0 20px 50px rgba(0,0,0,0.4)',
+              cursor: 'default',
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 }

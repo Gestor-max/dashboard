@@ -15,7 +15,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const order = await prisma.order.findFirst({
+    const customer = await prisma.customer.findFirst({
       where: {
         username,
         password,
@@ -26,15 +26,15 @@ export async function POST(req: Request) {
       orderBy: { id: 'desc' },
     });
 
-    if (!order) {
+    if (!customer) {
       return NextResponse.json(
         { error: 'Credenciales inválidas.' },
         { status: 401 },
       );
     }
 
-    const token = createSessionToken(order.id);
-    const res = NextResponse.json({ ok: true, orderId: order.id });
+    const token = createSessionToken(customer.id);
+    const res = NextResponse.json({ ok: true, customerId: customer.id });
     res.cookies.set(COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: 'lax',

@@ -71,10 +71,10 @@ export default function LoginPage() {
           >
             <Lock size={18} />
           </div>
-          <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>Acceso a Orden</h1>
+          <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 700 }}>Portal de Cliente</h1>
         </div>
         <p style={{ margin: '0 0 1.5rem', fontSize: '0.88rem', color: '#64748b' }}>
-          Ingresa el usuario y contraseña asignados a tu orden.
+          Ingresa el usuario y contraseña de tu cuenta para ver tus órdenes.
         </p>
 
         {error && (
@@ -101,7 +101,7 @@ export default function LoginPage() {
               className="text-input"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Usuario de la orden"
+              placeholder="Usuario"
               required
               autoFocus
             />
@@ -139,7 +139,7 @@ export default function LoginPage() {
           </div>
 
           <button type="submit" className="btn-primary" disabled={loading} style={{ marginTop: '0.25rem' }}>
-            {loading ? 'Ingresando...' : 'Ver Estado de Orden'}
+            {loading ? 'Ingresando...' : 'Ver Mis Órdenes'}
           </button>
         </form>
       </div>
