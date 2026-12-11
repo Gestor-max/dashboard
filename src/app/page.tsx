@@ -23,6 +23,7 @@ export default async function HomePage() {
           no_invoice: true,
           status: true,
           total_reviews: true,
+          notes: true,
           created_at: true,
           items: {
             select: {
@@ -59,6 +60,7 @@ export default async function HomePage() {
       noInvoice: o.no_invoice || '',
       status: o.status,
       totalReviewsTarget: o.total_reviews,
+      notes: o.notes || '',
       createdAt: o.created_at.toISOString(),
       counts,
     };

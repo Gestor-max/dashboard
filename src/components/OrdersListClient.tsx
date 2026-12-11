@@ -11,6 +11,7 @@ export interface CustomerOrderRow {
   noInvoice: string;
   status: number;
   totalReviewsTarget: number;
+  notes: string;
   createdAt: string;
   counts: {
     total: number;
@@ -106,6 +107,7 @@ export default function OrdersListClient({
                   <th>Assigned</th>
                   <th>Published</th>
                   <th>Cancelled</th>
+                  <th>Notes</th>
                   <th></th>
                 </tr>
               </thead>
@@ -127,6 +129,9 @@ export default function OrdersListClient({
                       <td style={{ color: '#1d4ed8', fontWeight: 600 }}>{o.counts.assigned}</td>
                       <td style={{ color: '#047857', fontWeight: 600 }}>{o.counts.published}</td>
                       <td style={{ color: '#b91c1c', fontWeight: 600 }}>{o.counts.cancelled}</td>
+                      <td style={{ maxWidth: '260px', whiteSpace: 'pre-wrap', color: '#475569', fontSize: '0.85rem' }}>
+                        {o.notes || '—'}
+                      </td>
                       <td style={{ whiteSpace: 'nowrap' }}>
                         <Link href={`/orders/${o.id}`} style={{ textDecoration: 'none' }}>
                           <button

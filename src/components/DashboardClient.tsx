@@ -12,6 +12,7 @@ import {
   MapPin,
   Calendar,
   ArrowLeft,
+  FileText,
 } from 'lucide-react';
 
 export interface DashboardReviewItem {
@@ -48,6 +49,7 @@ export interface OrderDashboardData {
   customerName: string;
   orderStatus: number;
   totalReviewsTarget: number;
+  notes: string;
   createdAt: string;
   counts: {
     total: number;
@@ -187,6 +189,24 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
             </p>
           </div>
         </div>
+
+        {data.notes && (
+          <div
+            className="card"
+            style={{
+              marginBottom: '1.25rem',
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: '0.6rem',
+              background: '#f8fafc',
+            }}
+          >
+            <FileText size={17} style={{ marginTop: '0.15rem', flexShrink: 0, color: '#475569' }} />
+            <div style={{ fontSize: '0.9rem', color: '#334155', whiteSpace: 'pre-wrap' }}>
+              <strong style={{ color: '#0f172a' }}>Notes:</strong> {data.notes}
+            </div>
+          </div>
+        )}
 
         {/* Resumen general por status */}
         <div className="stats-grid">

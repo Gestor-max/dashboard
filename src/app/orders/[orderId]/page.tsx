@@ -35,6 +35,7 @@ export default async function OrderDetailPage({
       no_invoice: true,
       status: true,
       total_reviews: true,
+      notes: true,
       created_at: true,
       customer: {
         select: {
@@ -149,6 +150,7 @@ export default async function OrderDetailPage({
     customerName: order.customer?.name || 'Client',
     orderStatus: order.status,
     totalReviewsTarget: order.total_reviews,
+    notes: order.notes || '',
     createdAt: order.created_at.toISOString(),
     counts,
     listings,
