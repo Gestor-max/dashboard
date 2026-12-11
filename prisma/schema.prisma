@@ -60,8 +60,10 @@ model OrderItem {
   order       Order         @relation(fields: [order_id], references: [id], onDelete: Cascade)
   listing_id  Int?
   listing     OrderListing? @relation(fields: [listing_id], references: [id], onDelete: Cascade)
-  review      String        @default("")
-  client      String?       @default("")
+  review           String        @default("")
+  suggested_review String?       @default("")
+  client_review    String?       @default("")
+  client           String?       @default("")
   gmaps_url   String        @default("")
   review_url  String?       @default("")
   image       String?       @default("")

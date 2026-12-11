@@ -13,6 +13,9 @@ import {
   Calendar,
   ArrowLeft,
   FileText,
+  Pencil,
+  Check,
+  X,
 } from 'lucide-react';
 
 export interface DashboardReviewItem {
@@ -20,6 +23,8 @@ export interface DashboardReviewItem {
   listingId: number | null;
   businessName: string;
   review: string;
+  suggestedReview: string;
+  clientReview: string;
   reviewUrl: string;
   image: string;
   status: number;
@@ -78,16 +83,20 @@ const ITEM_STATUS_META: Record<number, { label: string; color: string; bg: strin
 
 export default function DashboardClient({ data }: { data: OrderDashboardData }) {
   const router = useRouter();
+  const [items, setItems] = useState<DashboardReviewItem[]>(data.items);
   const [activeTab, setActiveTab] = useState<'overview' | 'listings' | 'reviews'>('overview');
   const [filterListingId, setFilterListingId] = useState<string>('all');
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [loggingOut, setLoggingOut] = useState(false);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [editingItemId, setEditingItemId] = useState<number | null>(null);
+  const [editingClientReview, setEditingClientReview] = useState('');
+  const [savingClientReview, setSavingClientReview] = useState(false);
 
   const orderStatusMeta = ORDER_STATUS_META[data.orderStatus] || ORDER_STATUS_META[0];
 
   const filteredItems = useMemo(() => {
-    return data.items.filter((item) => {
+    return items.filter((item) => {
       if (filterListingId !== 'all' && String(item.listingId ?? '') !== filterListingId) {
         return false;
       }
@@ -96,7 +105,44 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
       }
       return true;
     });
-  }, [data.items, filterListingId, filterStatus]);
+  }, [items, filterListingId, filterStatus]);
+
+  const startEditClientReview = (item: DashboardReviewItem) => {
+    setEditingItemId(item.id);
+    setEditingClientReview(item.clientReview || '');
+  };
+
+  const cancelEditClientReview = () => {
+    setEditingItemId(null);
+    setEditingClientReview('');
+  };
+
+  const saveClientReview = async (itemId: number) => {
+    setSavingClientReview(true);
+    try {
+      const res = await fetch(`/api/orders/${data.orderId}/items/${itemId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clientReview: editingClientReview }),
+      });
+      if (!res.ok) {
+        throw new Error('Failed to save client review');
+      }
+      const updated = await res.json();
+      setItems((prev) =>
+        prev.map((it) =>
+          it.id === itemId ? { ...it, clientReview: updated.clientReview ?? editingClientReview.trim() } : it,
+        ),
+      );
+      setEditingItemId(null);
+      setEditingClientReview('');
+    } catch (err) {
+      console.error(err);
+      alert('Error saving client review');
+    } finally {
+      setSavingClientReview(false);
+    }
+  };
 
   const progressPct =
     data.counts.total > 0 ? Math.round((data.counts.published / data.counts.total) * 100) : 0;
@@ -390,6 +436,8 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                       <th>#</th>
                       <th>Listing</th>
                       <th>Review</th>
+                      <th>Suggested Review</th>
+                      <th>Client Review</th>
                       <th>Status</th>
                       <th>Publish Date</th>
                       <th>Image</th>
@@ -399,13 +447,99 @@ export default function DashboardClient({ data }: { data: OrderDashboardData }) 
                   <tbody>
                     {filteredItems.map((item) => {
                       const st = ITEM_STATUS_META[item.status] || ITEM_STATUS_META[0];
+                      const isEditing = editingItemId === item.id;
                       return (
                         <tr key={item.id}>
                           <td style={{ color: '#64748b', whiteSpace: 'nowrap' }}>#{item.id}</td>
                           <td style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
                             {item.businessName || '—'}
                           </td>
-                          <td style={{ maxWidth: '460px', whiteSpace: 'pre-wrap' }}>{item.review}</td>
+                          <td style={{ maxWidth: '320px', whiteSpace: 'pre-wrap' }}>{item.review}</td>
+                          <td style={{ maxWidth: '320px', whiteSpace: 'pre-wrap', color: '#475569' }}>
+                            {item.suggestedReview || '—'}
+                          </td>
+                          <td style={{ minWidth: '240px', maxWidth: '340px' }}>
+                            {isEditing ? (
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                                <textarea
+                                  value={editingClientReview}
+                                  onChange={(e) => setEditingClientReview(e.target.value)}
+                                  rows={3}
+                                  style={{
+                                    width: '100%',
+                                    padding: '0.45rem 0.6rem',
+                                    borderRadius: '0.35rem',
+                                    border: '1px solid #cbd5e1',
+                                    fontSize: '0.85rem',
+                                    fontFamily: 'inherit',
+                                    resize: 'vertical',
+                                  }}
+                                />
+                                <div style={{ display: 'flex', gap: '0.35rem' }}>
+                                  <button
+                                    type="button"
+                                    onClick={() => saveClientReview(item.id)}
+                                    disabled={savingClientReview}
+                                    className="btn-primary"
+                                    style={{
+                                      padding: '0.3rem 0.6rem',
+                                      fontSize: '0.78rem',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '0.25rem',
+                                    }}
+                                  >
+                                    <Check size={13} /> {savingClientReview ? 'Saving...' : 'Save'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={cancelEditClientReview}
+                                    disabled={savingClientReview}
+                                    style={{
+                                      padding: '0.3rem 0.6rem',
+                                      fontSize: '0.78rem',
+                                      borderRadius: '0.35rem',
+                                      border: '1px solid #cbd5e1',
+                                      background: '#ffffff',
+                                      color: '#475569',
+                                      cursor: 'pointer',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '0.25rem',
+                                    }}
+                                  >
+                                    <X size={13} /> Cancel
+                                  </button>
+                                </div>
+                              </div>
+                            ) : (
+                              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
+                                <span style={{ whiteSpace: 'pre-wrap', color: item.clientReview ? '#0f172a' : '#94a3b8' }}>
+                                  {item.clientReview || '—'}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => startEditClientReview(item)}
+                                  title="Edit client review"
+                                  style={{
+                                    padding: '0.25rem 0.45rem',
+                                    borderRadius: '0.35rem',
+                                    border: '1px solid #cbd5e1',
+                                    background: '#f8fafc',
+                                    color: '#334155',
+                                    cursor: 'pointer',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    gap: '0.25rem',
+                                    fontSize: '0.75rem',
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  <Pencil size={12} /> Edit
+                                </button>
+                              </div>
+                            )}
+                          </td>
                           <td>
                             <span
                               className="badge"
